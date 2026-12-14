@@ -89,15 +89,6 @@ fn remove_outer_layer(
   })
 }
 
-// fn get_next_layer(
-//   array: iv.Array(set.Set(Int)),
-//   already_included: iv.Array(set.Set(Int)),
-// ) -> iv.Array(set.Set(Int)) {
-//   iv.filter(array, fn(connection_set) {
-//     !iv.any(already_included, fn(item) { item == connection_set })
-//   })
-// }
-
 fn minimum_steps_to_border(
   array: iv.Array(set.Set(Int)),
   light_id: Int,
@@ -144,28 +135,6 @@ pub fn pt_1(input: String) {
   |> iv.at(0)
   |> result.unwrap(#(-1, set.from_list([])))
   |> pair.first
-  // let border_lights = get_outer_layer(connection_array)
-  // iv.index_fold(connection_array, -1, fn(found_index, _connection_set, index) {
-  //   case found_index != -1 {
-  //     True -> found_index
-  //     False -> {
-  //       let steps_to_border =
-  //         minimum_steps_to_border(connection_array, index + 1, 0)
-  //       echo steps_to_border
-  //       case steps_to_border == 20 {
-  //         True -> index + 1
-  //         False -> -1
-  //       }
-  //     }
-  //   }
-  // })
-  // list.fold_until(connection_array, 1, fn(index, connection) {
-  //   let steps_to_border = minimum_steps_to_border(connection_array, index, 0)
-  //   case steps_to_border >= 20 {
-  //     True -> list.Stop(index)
-  //     False -> list.Continue(index + 1)
-  //   }
-  // })
 }
 
 pub fn pt_2(input: String) {
